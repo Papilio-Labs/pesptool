@@ -54,7 +54,29 @@ The tool protects the ESP32-S3 bootloader region (0x0 to 0xFFFFF) by default. Th
 
 ## Installation
 
+### From GitHub (Recommended)
+
+**Using uv (fast):**
 ```bash
+uv pip install git+https://github.com/Papilio-Labs/pesptool.git
+```
+
+**Using pip:**
+```bash
+pip install git+https://github.com/Papilio-Labs/pesptool.git
+```
+
+### From Local Source (Development)
+
+**Clone and install:**
+```bash
+git clone https://github.com/Papilio-Labs/pesptool.git
+cd pesptool
+
+# Using uv
+uv pip install --extra-index-url https://dl.espressif.com/pypi -e .
+
+# Or using pip
 pip install --extra-index-url https://dl.espressif.com/pypi -e .
 ```
 

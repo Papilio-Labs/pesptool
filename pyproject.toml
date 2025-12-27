@@ -11,7 +11,7 @@
     ]
     readme = {file = "README.md", content-type = "text/markdown"}
     license = {text = "GPLv2+"}
-    description = "A serial utility for flashing, provisioning, and interacting with Espressif SoCs."
+    description = "A serial utility for programming Gowin FPGA bitstreams to Papilio Retrocade Board via ESP32-S3."
     classifiers = [
         "Development Status :: 5 - Production/Stable",
         "Intended Audience :: Developers",
@@ -42,11 +42,11 @@
     ]
 
 [project.urls]
-    Homepage = "https://github.com/espressif/pesptool/"
-    Documentation = "https://docs.espressif.com/projects/pesptool/"
-    Source = "https://github.com/espressif/pesptool/"
-    Tracker = "https://github.com/espressif/pesptool/issues/"
-    Changelog = "https://github.com/espressif/pesptool/blob/master/CHANGELOG.md"
+    Homepage = "https://github.com/Papilio-Labs/pesptool/"
+    Documentation = "https://github.com/Papilio-Labs/pesptool/blob/master/PAPILIO_GUIDE.md"
+    Source = "https://github.com/Papilio-Labs/pesptool/"
+    Tracker = "https://github.com/Papilio-Labs/pesptool/issues/"
+    Changelog = "https://github.com/Papilio-Labs/pesptool/blob/master/CHANGELOG.md"
 
 [project.optional-dependencies]
     dev = [

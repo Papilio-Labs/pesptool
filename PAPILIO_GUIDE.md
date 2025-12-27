@@ -90,8 +90,26 @@ Once the bootloader is programmed to flash at address 0x00, it will automaticall
 
 ### 1. Install pesptool
 
+**Option A: Install from GitHub (Recommended)**
+
 ```bash
-cd esptool
+# Using uv (fast)
+uv pip install git+https://github.com/Papilio-Labs/pesptool.git
+
+# Or using pip
+pip install git+https://github.com/Papilio-Labs/pesptool.git
+```
+
+**Option B: Install from Local Source (Development)**
+
+```bash
+git clone https://github.com/Papilio-Labs/pesptool.git
+cd pesptool
+
+# Using uv
+uv pip install --extra-index-url https://dl.espressif.com/pypi -e .
+
+# Or using pip
 pip install --extra-index-url https://dl.espressif.com/pypi -e .
 ```
 
