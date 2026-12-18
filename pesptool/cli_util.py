@@ -6,6 +6,7 @@
 import rich_click as click
 
 from pesptool.bin_image import ESPLoader, intel_hex_to_bin
+from pesptool.gowin_fs import gowin_fs_to_bin
 from pesptool.cmds import detect_flash_size
 from pesptool.util import FatalError, flash_size_bytes, strip_chip_name
 from pesptool.logger import log
@@ -197,6 +198,14 @@ class AddrFilenamePairType(click.Path):
                 ctx._open_files.append(argfile_f)
             except OSError as e:
                 raise click.BadParameter(str(e))
+            # check for Gowin .fs bitstreams (ASCII bits) and pack them to bin
+            try:
+                packed_f = gowin_fs_to_bin(argfile_f)
+            except ValueError as e:
+                raise click.BadParameter(f"{value[i + 1]}: {e}")
+            if packed_f is not argfile_f:
+                ctx._open_files.append(packed_f)
+                argfile_f = packed_f
             # check for intel hex files and convert them to bin
             argfile_list = intel_hex_to_bin(argfile_f, address)
             pairs.extend(argfile_list)  # type: ignore
