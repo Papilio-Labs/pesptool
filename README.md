@@ -11,7 +11,7 @@ The [Papilio Retrocade 20K](https://github.com/Papilio-Labs/papilio_retrocade_ha
 - **128MB DDR3 SDRAM** on Tang module + dedicated SDRAM on expansion board
 - **Audio**, **USB-C**, **PMOD** expansion, and **RGB LED**
 
-This tool enables programming FPGA bitstreams (.bin files from Gowin EDA) to the Tang Primer 20K module via the ESP32-S3's SPI connection.
+This tool enables programming FPGA bitstreams (.fs or .bin files from Gowin EDA) to the Tang Primer 20K module via the ESP32-S3's SPI connection.
 
 ## Prerequisites
 
@@ -84,8 +84,8 @@ pip install --extra-index-url https://dl.espressif.com/pypi -e .
 
 ### Program FPGA Bitstream
 ```bash
-# Simple - just provide the .bin file
-pesptool mydesign.bin
+# Simple - just provide the bitstream (.fs or .bin)
+pesptool mydesign.fs
 
 # Explicit - specify flash address
 pesptool write-flash 0x100000 mydesign.bin
