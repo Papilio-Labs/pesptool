@@ -58,17 +58,34 @@ def parse_gowin_fs(data: bytes) -> bytes:
 def gowin_fs_to_bin(file: IO[bytes]) -> IO[bytes]:
     """Return a file of packed bytes for a .fs file, or the file unchanged.
 
+    A file named .fs is always parsed, so malformed text is rejected rather
+    than written to flash as ASCII. Any other file is converted only when it
+    starts with a "//" comment header and parses cleanly as .fs text;
+    otherwise it is treated as raw binary and left untouched.
+
     The packed bytes are kept in memory under the original file name, so the
     rest of pesptool sees an ordinary binary file and messages still name it.
     """
-    head = file.read(256)
-    file.seek(0)
     named_fs = str(getattr(file, "name", "")).lower().endswith(".fs")
-    # A file named .fs is always parsed, so malformed text is rejected rather
-    # than written to flash as ASCII. Other files are checked by contents.
-    if not named_fs and not is_gowin_fs_text(head):
-        return file
-    packed = io.BytesIO(parse_gowin_fs(file.read()))
+    if named_fs:
+        packed_bytes = parse_gowin_fs(file.read())
+    else:
+        head = file.read(256)
+        file.seek(0)
+        if not _has_fs_header(head):
+            return file
+        try:
+            packed_bytes = parse_gowin_fs(file.read())
+        except ValueError:
+            file.seek(0)
+            return file
+    packed = io.BytesIO(packed_bytes)
     packed.name = file.name
     file.close()
     return packed
+
+
+def _has_fs_header(data: bytes) -> bool:
+    """True when data starts with a "//" comment line, as Gowin .fs files do."""
+    text = data[3:] if data.startswith(b"\xef\xbb\xbf") else data
+    return text.lstrip(b" \t\r\n").startswith(b"//")

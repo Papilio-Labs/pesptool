@@ -79,6 +79,14 @@ class TestGowinFs:
         with pytest.raises(ValueError, match="Line 1"):
             gowin_fs_to_bin(bad)
 
+    @pytest.mark.parametrize("raw", [b"0\xff\x00\x01", b"01010101", b"//\x00\xff binary"])
+    def test_raw_binary_is_left_unchanged(self, raw):
+        f = io.BytesIO(raw)
+        f.name = "data.bin"
+        out = gowin_fs_to_bin(f)
+        assert out is f
+        assert out.read() == raw
+
     def test_merge_bin_writes_the_same_bytes_for_fs_and_bin(self):
         data = gowin_bin_sample(4096)
         with tempfile.TemporaryDirectory() as tmp:
