@@ -73,6 +73,12 @@ class TestGowinFs:
         bin_file = io.BytesIO(data)
         assert gowin_fs_to_bin(bin_file) is bin_file
 
+    def test_malformed_fs_name_is_rejected(self):
+        bad = io.BytesIO(b"x1111111\n" * 8)
+        bad.name = "design.fs"
+        with pytest.raises(ValueError, match="Line 1"):
+            gowin_fs_to_bin(bad)
+
     def test_merge_bin_writes_the_same_bytes_for_fs_and_bin(self):
         data = gowin_bin_sample(4096)
         with tempfile.TemporaryDirectory() as tmp:

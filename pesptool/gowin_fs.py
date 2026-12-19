@@ -63,7 +63,10 @@ def gowin_fs_to_bin(file: IO[bytes]) -> IO[bytes]:
     """
     head = file.read(256)
     file.seek(0)
-    if not is_gowin_fs_text(head):
+    named_fs = str(getattr(file, "name", "")).lower().endswith(".fs")
+    # A file named .fs is always parsed, so malformed text is rejected rather
+    # than written to flash as ASCII. Other files are checked by contents.
+    if not named_fs and not is_gowin_fs_text(head):
         return file
     packed = io.BytesIO(parse_gowin_fs(file.read()))
     packed.name = file.name
